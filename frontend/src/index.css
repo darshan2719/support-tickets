@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #f8f9fa;
+  color: #202124;
+}
+
+/* Force Superset embedded iframe to fill its container */
+#superset-embed-container iframe,
+div[id^="superset"] iframe,
+.superset-embedded iframe {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 80vh !important;
+  border: none !important;
+}

@@ -1,0 +1,19 @@
+services:
+
+  superset:
+    image: apache/superset:3.1.3
+    container_name: tickets-superset
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    environment:
+      SUPERSET_SECRET_KEY: aBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789abcdefghij
+      PYTHONPATH: /app/pythonpath
+    volumes:
+      - supersetdata:/app/superset_home
+      - ./superset_config.py:/app/pythonpath/superset_config.py
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  supersetdata:
